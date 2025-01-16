@@ -1,5 +1,11 @@
 # Python-kielelle käännetty UI-Tiedosto
 
+QtDesigner tuottaa **XML** (eXtensible MarkUp Language) tiedostoja, joissa on ohjeet käyttöliittymän piirtämiseen.
+Ohjelmointikielet eivät kuitenkaan osaa suoraan käyttää niitä. PySide-projekteissa yleensä tehdään erillinen Python-tiedosto, jossa XML-ohjeet ovat suoraan python-muodossa. UI-tiedosto voidaan muuntaa joko komennolla `Pyside6-uic uitiedosto.ui -o pythontiedosto.py` tai asentamalla Visual Studio Coden **Qt for Python**-laajennus, joka suorittaa konversion automaattisesti aina kun UI-tiedosto tallennetaan Qt-designer-ohjelmassa. Laajennus luo UI-tiedostosta `_ui.py`-loppuisen tiedoston. Projektissa kannattaakin nimetä tiedostot esim. seuraavasti: UI-tiedosto `mainWindow.ui`, käännetty käyttöliittymätiedosto `mainWindow_ui.py` ja varsinainen ohjelmatiedosto `mainWindow.py`. Tällä tavoin tiedostojen nimet liittävät toisiinsa kuuluvat tiedostot yhteen.
+
+## Varsinainen sovelluksen ja käyttöliittymän yhdistäminen
+Jos alkuperäistä käyttöliittymää `mainWindow.ui` muokataan, kaikki käännettyyn käyttöliittymään `mainWindow_ui.py` tehdyt muutokset menetetään 
+
 ```# PYSIDE6-MALLINE SOVELLUKSEN PÄÄIKKUNAN LUOMISEEN
 # KÄÄNNETYSTÄ KÄYTTÖLIITTYMÄTIEDOSTOSTA (mainWindow_ui.py)
 # =====================================================
@@ -24,6 +30,7 @@ class MainWindow(QtWidgets.QMainWindow, Ui_MainWindow):
         self.ui = Ui_MainWindow()
 
         # Kutsutaan käyttöliittymän muodostusmetodia setupUi
-        self.ui.setupUi(self)```
+        self.ui.setupUi(self)
+```
 
-
+Ohjelman alussa ladataan tarvittavat kirjastot ja moduulit, joiden joukossa on käännetty käyttöliittymä `mainWindow_ui.py`. Sen jälkeen määritellään luokka `MainWindow`, joka perii kahden eri luokan ominaisuudet ja metodit: `QMainWindow` on Pysiden: luokka, joka pitää sisällään pääohjelman vaatimat toiminnot. `ui_MainWindow`-luokka kuuluu käytettyyn käyttöliittymään ja tuo kaikki käyttöliittymän elementit pääohjelmaan.
